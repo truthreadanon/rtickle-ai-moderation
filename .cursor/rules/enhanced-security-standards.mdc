@@ -1,0 +1,354 @@
+---
+alwaysApply: true
+---
+
+# 🔒 ENHANCED SECURITY STANDARDS
+
+## 🛡️ COMPREHENSIVE SECURITY REQUIREMENTS
+
+### **Authentication & Authorization:**
+- **BCrypt for password hashing** - never store plain text (minimum strength 12)
+- **JWT with refresh tokens** - implement proper token rotation and expiration
+- **Redis for distributed sessions** - stateless session management with proper cleanup
+- **Spring Security with OAuth2 Resource Server** - centralized authentication
+- **Role-Based Access Control (RBAC)** - granular permission management
+- **Multi-factor Authentication (MFA)** - additional security layer for sensitive operations
+
+### **Application Security:**
+- **Rate limiting** - prevent brute force and DDoS attacks (Redis-based)
+- **Input validation** - sanitize all user inputs at API boundaries
+- **CORS configuration** - restrict origins to known domains (no wildcards in production)
+- **HTTPS enforcement** - all communications must be encrypted (TLS 1.3+)
+- **SQL injection prevention** - use parameterized queries exclusively
+- **XSS protection headers** - Content Security Policy, X-Frame-Options, etc.
+- **CSRF protection** - for state-changing operations
+
+### **Data Protection:**
+- **Never log PII, credentials, or tokens** without redaction
+- **Encrypt sensitive data** at rest and in transit
+- **Implement proper data masking** for lower environments
+- **Follow privacy regulations** (GDPR, CCPA, HIPAA where applicable)
+- **Data retention policies** - automatic cleanup of sensitive data
+- **Backup encryption** - all backups must be encrypted
+
+## 🔐 SECURITY CONFIGURATION STANDARDS
+
+### **Spring Security Configuration Example:**
+```kotlin
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
+class SecurityConfig {
+
+    @Bean
+    fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
+        return http
+            .csrf { csrf ->
+                csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                    .ignoringRequestMatchers("/api/auth/login", "/api/auth/register")
+            }
+            .cors { cors -> cors.configurationSource(corsConfigurationSource()) }
+            .sessionManagement { session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            }
+            .authorizeHttpRequests { auth ->
+                auth
+                    // Public endpoints
+                    .requestMatchers("/api/health", "/api/metrics").permitAll()
+                    .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/posts").permitAll()
+
+                    // Admin endpoints
+                    .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                    // User endpoints
+                    .requestMatchers("/api/users/me").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/posts").authenticated()
+                    .requestMatchers(HttpMethod.PUT, "/api/posts/**").authenticated()
+                    .requestMatchers(HttpMethod.DELETE, "/api/posts/**").authenticated()
+
+                    // Default deny
+                    .anyRequest().authenticated()
+            }
+            .oauth2ResourceServer { oauth2 ->
+                oauth2.jwt { jwt ->
+                    jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())
+                }
+            }
+            .exceptionHandling { exceptions ->
+                exceptions
+                    .authenticationEntryPoint(customAuthenticationEntryPoint())
+                    .accessDeniedHandler(customAccessDeniedHandler())
+            }
+            .headers { headers ->
+                headers
+                    .frameOptions().deny()
+                    .contentTypeOptions().and()
+                    .xssProtection().and()
+                    .referrerPolicy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)
+                    .httpStrictTransportSecurity { hstsConfig ->
+                        hstsConfig
+                            .maxAgeInSeconds(31536000)
+                            .includeSubdomains(true)
+                            .preload(true)
+                    }
+            }
+            .build()
+    }
+}
+```
+
+### **JWT Configuration Standards:**
+```kotlin
+@ConfigurationProperties(prefix = "rtickle.jwt")
+data class JwtProperties(
+    val secret: String,
+    val issuer: String = "rtickle",
+    val audience: String = "rtickle-clients",
+    val accessTtlSeconds: Long = 3600,
+    val refreshTtlSeconds: Long = 7776000,
+    val clockSkewSeconds: Long = 30,
+    val cacheDurationSeconds: Long = 300
+)
+
+@Configuration
+@Profile("!test")
+class EnhancedJwtConfiguration(
+    private val jwtProperties: JwtProperties
+) {
+    
+    @PostConstruct
+    fun validateJwtConfiguration() {
+        require(jwtProperties.secret.length >= 32) {
+            "JWT secret must be at least 32 characters long"
+        }
+        require(jwtProperties.secret.count { it.isLetterOrDigit() } >= 8) {
+            "JWT secret must contain at least 8 alphanumeric characters"
+        }
+        require(!jwtProperties.secret.lowercase().contains("dev")) {
+            "JWT secret cannot contain 'dev' for security reasons"
+        }
+    }
+}
+```
+
+## 🚫 SECURITY PROHIBITIONS (ZERO TOLERANCE)
+
+### **Data & Security Violations:**
+- **NEVER** copy raw production backups into lower environments without automated, audited masking
+- **NEVER** hardcode secrets, API keys, tokens, certificates, or personal data in code/config/repo/test fixtures
+- **NEVER** log secrets, tokens, or PII in any logs that are forwarded to shared/central logging without redaction
+- **NEVER** remove or silence alerts without documented justification, mitigation, and a revert plan
+- **NEVER** use default passwords or weak authentication mechanisms
+- **NEVER** expose internal service endpoints to external networks
+- **NEVER** store sensitive data in client-side storage (localStorage, sessionStorage)
+
+### **Process Violations:**
+- **NEVER** comment out or disable security controls, input validation, auth checks, or monitoring to make tests pass
+- **NEVER** create temporary workaround files/configs or duplicate configs and leave them behind
+- **NEVER** bypass CI/CD gates, code review, or automated tests to rush a change to production
+- **NEVER** make irreversible data migrations in production without a tested rollback
+- **NEVER** use insecure communication protocols (HTTP instead of HTTPS)
+- **NEVER** implement authentication bypasses or backdoors
+
+### **Configuration Violations:**
+- **NEVER** use wildcard CORS origins in production
+- **NEVER** disable security headers (X-Frame-Options, CSP, HSTS)
+- **NEVER** use weak encryption algorithms or deprecated cryptographic functions
+- **NEVER** store database credentials in plain text configuration files
+- **NEVER** use default or weak JWT secrets
+
+## 🛡️ SECURITY GUARDRAILS
+
+### **Input Validation Standards:**
+```kotlin
+// ✅ Comprehensive Input Validation
+@RestController
+@Validated
+class PostController {
+    
+    @PostMapping("/api/posts")
+    fun createPost(
+        @Valid @RequestBody request: CreatePostRequest,
+        authentication: Authentication
+    ): ResponseEntity<PostResponse> {
+        // Input validation handled by @Valid annotation
+        // Additional business logic validation
+        return ResponseEntity.ok(postService.createPost(request, authentication))
+    }
+}
+
+data class CreatePostRequest(
+    @field:NotBlank(message = "Title is required")
+    @field:Size(min = 1, max = 200, message = "Title must be between 1 and 200 characters")
+    val title: String,
+    
+    @field:NotBlank(message = "Content is required")
+    @field:Size(min = 1, max = 10000, message = "Content must be between 1 and 10000 characters")
+    val content: String,
+    
+    @field:Pattern(regexp = "^[a-zA-Z0-9_-]+$", message = "Invalid community ID format")
+    val communityId: String
+)
+```
+
+### **Rate Limiting Configuration:**
+```kotlin
+@Configuration
+class RateLimitingConfig {
+    
+    @Bean
+    fun authRateLimiter(): RedisRateLimiter {
+        return RedisRateLimiter(10, 20) // 10 requests per 20 seconds
+    }
+    
+    @Bean
+    fun publicRateLimiter(): RedisRateLimiter {
+        return RedisRateLimiter(50, 100) // 50 requests per 100 seconds
+    }
+    
+    @Bean
+    fun defaultRateLimiter(): RedisRateLimiter {
+        return RedisRateLimiter(30, 60) // 30 requests per 60 seconds
+    }
+}
+```
+
+### **CORS Configuration:**
+```kotlin
+@Configuration
+class CorsConfiguration {
+    
+    @Bean
+    fun corsConfigurationSource(): CorsConfigurationSource {
+        val configuration = CorsConfiguration()
+        
+        // Production: specific origins only
+        if (isProduction()) {
+            configuration.allowedOrigins = listOf(
+                "https://rtickle.com",
+                "https://www.rtickle.com"
+            )
+        } else {
+            // Development: localhost origins
+            configuration.allowedOrigins = listOf(
+                "http://localhost:3000",
+                "http://localhost:3001"
+            )
+        }
+        
+        configuration.allowedMethods = listOf("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        configuration.allowedHeaders = listOf("*")
+        configuration.allowCredentials = true
+        configuration.maxAge = 3600L
+        
+        val source = UrlBasedCorsConfigurationSource()
+        source.registerCorsConfiguration("/api/**", configuration)
+        return source
+    }
+}
+```
+
+## 📊 OBSERVABILITY, AUDIT & RECORDKEEPING
+
+### **Auditable Records:**
+Every autonomous decision must create:
+- **Ticket ID** - Unique identifier for tracking
+- **PR** - Pull request with detailed description
+- **Diff** - Code changes with security impact analysis
+- **Decision rationale** - Security considerations and alternatives
+- **Risk level** - Security risk assessment (1-4)
+- **Timeline** - Implementation and rollback timeline
+
+### **Security Logging Standards:**
+```kotlin
+// ✅ Secure Logging Example
+@Component
+class SecurityAuditLogger {
+    
+    private val logger = LoggerFactory.getLogger(SecurityAuditLogger::class.java)
+    
+    fun logAuthenticationAttempt(userId: String, success: Boolean, ipAddress: String) {
+        logger.info(
+            "Authentication attempt: userId={}, success={}, ipAddress={}, timestamp={}",
+            userId, success, ipAddress, Instant.now()
+        )
+    }
+    
+    fun logAuthorizationFailure(userId: String, resource: String, action: String) {
+        logger.warn(
+            "Authorization failure: userId={}, resource={}, action={}, timestamp={}",
+            userId, resource, action, Instant.now()
+        )
+    }
+    
+    fun logSensitiveDataAccess(userId: String, dataType: String, purpose: String) {
+        logger.info(
+            "Sensitive data access: userId={}, dataType={}, purpose={}, timestamp={}",
+            userId, dataType, purpose, Instant.now()
+        )
+    }
+}
+```
+
+### **Security Monitoring:**
+- **Authentication Failures** - Track and alert on suspicious login patterns
+- **Authorization Violations** - Monitor unauthorized access attempts
+- **Data Access Patterns** - Track access to sensitive data
+- **API Abuse** - Monitor for unusual API usage patterns
+- **Security Events** - Real-time alerting on security incidents
+
+## 🔍 SECURITY TESTING REQUIREMENTS
+
+### **Security Test Coverage:**
+- **Authentication Tests** - Login, logout, token validation
+- **Authorization Tests** - Role-based access control validation
+- **Input Validation Tests** - SQL injection, XSS, CSRF prevention
+- **Rate Limiting Tests** - Brute force and DDoS protection
+- **Data Protection Tests** - PII handling and encryption validation
+- **Security Headers Tests** - Proper security header implementation
+
+### **Penetration Testing:**
+- **Regular Security Audits** - Quarterly security assessments
+- **Vulnerability Scanning** - Automated security scanning
+- **Code Security Reviews** - Manual security code reviews
+- **Infrastructure Security** - Network and infrastructure security testing
+
+## 🚨 SECURITY INCIDENT RESPONSE
+
+### **Incident Response Plan:**
+1. **Detection** - Automated monitoring and alerting
+2. **Assessment** - Impact and severity evaluation
+3. **Containment** - Immediate threat isolation
+4. **Investigation** - Root cause analysis
+5. **Recovery** - System restoration and validation
+6. **Lessons Learned** - Post-incident review and improvements
+
+### **Security Escalation:**
+- **Level 1** - Automated response and logging
+- **Level 2** - Security team notification
+- **Level 3** - Management and stakeholder notification
+- **Level 4** - External security team and legal notification
+
+## 📋 SECURITY COMPLIANCE CHECKLIST
+
+### **Before Deployment:**
+- [ ] All security tests pass
+- [ ] No hardcoded secrets or credentials
+- [ ] Input validation implemented
+- [ ] Authentication and authorization configured
+- [ ] Security headers enabled
+- [ ] Rate limiting configured
+- [ ] CORS properly configured
+- [ ] HTTPS enforced
+- [ ] Security monitoring enabled
+- [ ] Audit logging configured
+
+### **Ongoing Security:**
+- [ ] Regular security updates applied
+- [ ] Security monitoring active
+- [ ] Access logs reviewed
+- [ ] Security metrics monitored
+- [ ] Vulnerability assessments scheduled
+- [ ] Security training completed
+- [ ] Incident response plan tested

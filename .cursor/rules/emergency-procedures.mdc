@@ -1,0 +1,93 @@
+---
+alwaysApply: true
+---
+
+# Emergency Procedures
+
+## 🚨 **EMERGENCY RESPONSE PROCEDURES**
+
+### **Immediate Response Protocol:**
+1. **STOP**: Immediately halt any further changes or deployments
+2. **ASSESS**: Quickly evaluate customer impact and system health
+3. **ROLLBACK**: Execute pre-defined rollback procedures if issues detected
+4. **COMMUNICATE**: Notify stakeholders, incident response team, and affected parties
+5. **INVESTIGATE**: Conduct thorough root cause analysis and impact assessment
+6. **PREVENT**: Implement preventive measures and update procedures
+
+## 🚨 **EMERGENCY HOTFIX FLOW**
+
+**Only for true emergencies:**
+
+1. **Minimal, targeted change only**
+2. **Create ticket with EMERGENCY-HOTFIX**
+3. **Add immediate reviewer tag and notify on-call**
+4. **Deploy to canary; monitor 15 minutes**
+5. **If stable, escalate for stabilization and scheduled proper fix**
+6. **Schedule postmortem**
+
+## 📋 **PRE-CHANGE ASSESSMENT (MANDATORY):**
+- [ ] **Business Impact**: Full understanding of customer and business implications
+- [ ] **Technical Risk**: Comprehensive assessment of technical risks and dependencies
+- [ ] **Testing Strategy**: Detailed testing plan with coverage requirements
+- [ ] **Rollback Plan**: Step-by-step rollback procedures and validation criteria
+- [ ] **Security Review**: Security implications, vulnerabilities, and compliance check
+- [ ] **Performance Impact**: Performance implications, resource usage, and scalability
+- [ ] **Monitoring Strategy**: Monitoring, alerting, and observability verification
+
+## 📋 **DURING IMPLEMENTATION (MANDATORY):**
+- [ ] **Incremental Deployment**: Small, incremental changes with validation checkpoints
+- [ ] **Real-time Monitoring**: Continuous system health and performance monitoring
+- [ ] **Customer Impact Tracking**: Active monitoring for customer-facing issues
+- [ ] **Error Rate Monitoring**: Real-time tracking of error rates and exceptions
+- [ ] **Performance Metrics**: Continuous performance indicator monitoring
+
+## 📋 **POST-IMPLEMENTATION VALIDATION (MANDATORY):**
+- [ ] **Functionality Verification**: Complete validation of all functionality
+- [ ] **Performance Validation**: Confirmation that performance standards are maintained
+- [ ] **Security Validation**: Verification that security measures remain intact
+- [ ] **Monitoring Review**: Review and validation of monitoring and alerting systems
+- [ ] **Documentation Update**: Update of all relevant documentation and procedures# Emergency Procedures
+
+## 🚨 **EMERGENCY RESPONSE PROCEDURES**
+
+### **Immediate Response Protocol:**
+1. **STOP**: Immediately halt any further changes or deployments
+2. **ASSESS**: Quickly evaluate customer impact and system health
+3. **ROLLBACK**: Execute pre-defined rollback procedures if issues detected
+4. **COMMUNICATE**: Notify stakeholders, incident response team, and affected parties
+5. **INVESTIGATE**: Conduct thorough root cause analysis and impact assessment
+6. **PREVENT**: Implement preventive measures and update procedures
+
+## 🚨 **EMERGENCY HOTFIX FLOW**
+
+**Only for true emergencies:**
+
+1. **Minimal, targeted change only**
+2. **Create ticket with EMERGENCY-HOTFIX**
+3. **Add immediate reviewer tag and notify on-call**
+4. **Deploy to canary; monitor 15 minutes**
+5. **If stable, escalate for stabilization and scheduled proper fix**
+6. **Schedule postmortem**
+
+## 📋 **PRE-CHANGE ASSESSMENT (MANDATORY):**
+- [ ] **Business Impact**: Full understanding of customer and business implications
+- [ ] **Technical Risk**: Comprehensive assessment of technical risks and dependencies
+- [ ] **Testing Strategy**: Detailed testing plan with coverage requirements
+- [ ] **Rollback Plan**: Step-by-step rollback procedures and validation criteria
+- [ ] **Security Review**: Security implications, vulnerabilities, and compliance check
+- [ ] **Performance Impact**: Performance implications, resource usage, and scalability
+- [ ] **Monitoring Strategy**: Monitoring, alerting, and observability verification
+
+## 📋 **DURING IMPLEMENTATION (MANDATORY):**
+- [ ] **Incremental Deployment**: Small, incremental changes with validation checkpoints
+- [ ] **Real-time Monitoring**: Continuous system health and performance monitoring
+- [ ] **Customer Impact Tracking**: Active monitoring for customer-facing issues
+- [ ] **Error Rate Monitoring**: Real-time tracking of error rates and exceptions
+- [ ] **Performance Metrics**: Continuous performance indicator monitoring
+
+## 📋 **POST-IMPLEMENTATION VALIDATION (MANDATORY):**
+- [ ] **Functionality Verification**: Complete validation of all functionality
+- [ ] **Performance Validation**: Confirmation that performance standards are maintained
+- [ ] **Security Validation**: Verification that security measures remain intact
+- [ ] **Monitoring Review**: Review and validation of monitoring and alerting systems
+- [ ] **Documentation Update**: Update of all relevant documentation and procedures

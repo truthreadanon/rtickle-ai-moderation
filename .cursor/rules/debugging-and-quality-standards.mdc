@@ -1,0 +1,260 @@
+---
+alwaysApply: true
+---
+
+# 🔍 DEBUGGING AND QUALITY STANDARDS
+
+## 🎯 DEBUGGING PROTOCOL
+
+### **Staff Engineer Debugging Standards:**
+- Act as staff software engineer with senior-level debugging expertise
+- Perform comprehensive debugging before applying fixes
+- Achieve 95% confidence level before implementing solutions
+- Follow systematic debugging methodology
+- Document debugging process and findings
+- Never apply fixes without understanding root cause
+
+### **Systematic Debugging Workflow:**
+1. **🔍 PROBLEM ANALYSIS**: Understand issue completely before attempting fixes
+2. **📊 DATA GATHERING**: Collect logs, metrics, error messages, reproduction steps
+3. **🔬 ROOT CAUSE INVESTIGATION**: Trace issue to fundamental cause
+4. **🧪 HYPOTHESIS FORMATION**: Develop testable hypotheses
+5. **✅ VALIDATION TESTING**: Verify hypotheses with targeted tests
+6. **📋 SOLUTION DESIGN**: Design fix based on validated root cause
+7. **🎯 CONFIDENCE ASSESSMENT**: Ensure 95% confidence before implementation
+8. **🧪 TEST CREATION**: Create comprehensive tests following TDD principles
+9. **🚀 IMPLEMENTATION**: Apply fix after confidence and tests complete
+
+### **Pre-Implementation Checklist:**
+Before writing implementation code, complete:
+- [ ] Root cause identified with 95% confidence
+- [ ] Comprehensive test suite written (following TDD principles)
+- [ ] Test coverage plan documented
+- [ ] Integration test scenarios defined
+- [ ] Regression test scenarios defined
+- [ ] Security test scenarios defined (if applicable)
+- [ ] Error handling test scenarios defined
+
+### **Confidence Assessment Criteria:**
+- **95% Confidence Required**: Clear understanding of root cause
+- **Reproducible Issue**: Problem consistently reproducible
+- **Solution Validation**: Fix addresses identified root cause
+- **Impact Assessment**: Understand potential side effects and risks
+- **Testing Strategy**: Clear plan to validate the fix
+
+### **When NOT to Apply Fixes:**
+- **< 95% Confidence**: Insufficient understanding of issue
+- **Unclear Root Cause**: Guessing or applying speculative fixes
+- **Insufficient Data**: Inadequate debugging information
+- **High Risk Changes**: Could cause system instability
+- **Production Impact**: Could affect customer experience
+
+### **Escalation Protocol:**
+- Escalate when debugging exceeds expertise level
+- Request additional resources for specialized knowledge
+- Always document debugging process and findings
+- Propose systematic approach for complex issues
+
+## 🎯 COMPREHENSIVE QUALITY GATES
+
+### **Before Writing ANY Code:**
+- [ ] **All relevant documentation read and understood**
+- [ ] **Clarifying questions asked and answered**
+- [ ] **Requirements clarified based on risk level**
+- [ ] **Test strategy defined (coverage targets based on change type)**
+- [ ] **Checked existing codebase for similar files/patterns**
+- [ ] **Verified no duplicate files will be created**
+- [ ] **Confirmed approach follows coding standards and architecture**
+- [ ] **Implementation plan documented**
+- [ ] **Risk assessment completed**
+- [ ] **Security implications evaluated**
+
+### **Before Commit:**
+- [ ] **ALL tests pass (GREEN phase of TDD) - ZERO FAILURES**
+- [ ] **Test coverage meets requirements (90% unit, 75% integration)**
+- [ ] **Coverage reports generated and validated**
+- [ ] **Code compiles without errors**
+- [ ] **Linting passes (ESLint + Prettier) - zero warnings**
+- [ ] **TypeScript strict mode compliance**
+- [ ] **No console.log statements in production code**
+- [ ] **TDD workflow followed (Red-Green-Refactor)**
+- [ ] **Security review completed (for Risk 2+ changes)**
+- [ ] **Performance impact assessed**
+- [ ] **ALL unit tests run successfully before ANY commit**
+
+### **Before Merge:**
+- [ ] **Code review completed with comprehensive focus**
+- [ ] **All CI/CD checks pass with coverage validation**
+- [ ] **Test coverage reports reviewed and validated (90/75/60/85 thresholds)**
+- [ ] **Documentation updated**
+- [ ] **Integration tests pass (≥75% coverage)**
+- [ ] **E2E tests pass for affected features (≥60% coverage)**
+- [ ] **Overall system coverage ≥85%**
+- [ ] **No temporary fixes remain unresolved**
+- [ ] **All TEMPORARY_REMOVAL items restored**
+- [ ] **Final test execution completed successfully before GitHub push**
+- [ ] **Rollback plan documented and tested**
+
+## 📊 PERFORMANCE REQUIREMENTS
+
+### **Response Time Standards:**
+- **API Endpoints**: < 200ms for 95th percentile
+- **Database Queries**: < 100ms for simple queries, < 500ms for complex queries
+- **Frontend Rendering**: < 100ms for initial render, < 50ms for updates
+- **File Uploads**: Progress tracking with timeout handling
+- **Search Operations**: < 300ms for search results
+
+### **Resource Utilization:**
+- **Memory Usage**: < 80% of allocated memory
+- **CPU Usage**: < 70% average, < 90% peak
+- **Database Connections**: Proper connection pooling (max 20 connections per service)
+- **Cache Hit Rate**: > 80% for frequently accessed data
+- **Network Bandwidth**: Efficient data transfer with compression
+
+### **Scalability Requirements:**
+- **Horizontal Scaling**: Services must support horizontal scaling
+- **Load Balancing**: Proper load balancing configuration
+- **Auto-scaling**: Automatic scaling based on metrics
+- **Circuit Breakers**: Implement circuit breakers for external dependencies
+- **Rate Limiting**: Protect against abuse and ensure fair usage
+
+## 🧪 COMPREHENSIVE TESTING STRATEGY
+
+### **Test Coverage Requirements:**
+```typescript
+// ✅ Comprehensive Test Suite Example
+describe('Component/Service Tests', () => {
+  // Setup and utilities
+  const defaultProps = { /* test data */ };
+  
+  const renderComponent = (props = {}) => {
+    return render(<Component {...defaultProps} {...props} />);
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  // Happy path tests
+  describe('Successful operations', () => {
+    it('should handle valid input correctly', async () => {
+      // Test implementation
+    });
+  });
+
+  // Error scenarios
+  describe('Error handling', () => {
+    it('should handle errors gracefully', async () => {
+      // Error test implementation
+    });
+  });
+
+  // Accessibility tests
+  describe('Accessibility', () => {
+    it('should have proper ARIA labels', () => {
+      // Accessibility test implementation
+    });
+  });
+
+  // Performance tests
+  describe('Performance', () => {
+    it('should not re-render unnecessarily', () => {
+      // Performance test implementation
+    });
+  });
+});
+```
+
+### **Test Coverage for All Fixes:**
+When fixing any issue, create tests that cover:
+
+1. **Root Cause Reproduction**: Test reproducing the exact issue
+2. **Fix Validation**: Test verifying fix resolves issue correctly
+3. **Edge Case Coverage**: Test boundary conditions and error scenarios
+4. **Regression Prevention**: Test preventing same issue from recurring
+5. **Integration Validation**: Test fix works in complete system context
+6. **Security Validation**: Test authentication, authorization, security configs (when applicable)
+7. **Error Handling**: Test graceful error handling and fallback scenarios
+
+## 📝 PR TEMPLATES AND DOCUMENTATION
+
+### **PR Title Format:**
+```
+[RISK-{level}] {short description} — {service}
+```
+
+### **PR Description Template:**
+```markdown
+## Risk Assessment
+- **Risk level**: {1-4}
+- **Justification**: {brief explanation}
+
+## Summary of Change
+{Clear description of what changed and why}
+
+## Safety & Compliance Check
+- [ ] No secrets/PII exposed
+- [ ] Security controls maintained
+- [ ] Compliance requirements met
+- [ ] Data integrity preserved
+
+## Tests Run & Results
+- [ ] Unit tests: {coverage %}
+- [ ] Integration tests: {coverage %}
+- [ ] E2E tests: {status}
+- [ ] Overall coverage: {%}
+
+## Rollback Plan
+{Step-by-step rollback instructions}
+
+## Monitoring to Watch
+- **Metrics**: {list key metrics}
+- **Alarms**: {thresholds for rollback}
+- **Health checks**: {validation criteria}
+
+## Approvals Required
+- [ ] {Role}: {Name/Status}
+
+## Decision Rationale
+{Alternatives considered and reasoning}
+```
+
+## 🚨 CRITICAL REMINDERS
+
+### **ZERO TOLERANCE ENFORCEMENT:**
+- **TDD is MANDATORY** - never write implementation without tests first
+- **Test coverage requirements must be met** - no code without complete test coverage
+- **ALL UNIT TESTS MUST PASS** before any commit or GitHub push
+- **Fix root causes, not symptoms** - no temporary workarounds as final solutions
+- **Reuse existing files** - never create duplicates without justification
+- **Document all temporary changes** with proper TEMPORARY_REMOVAL format
+- **Achieve test coverage thresholds** before any implementation
+- **Run complete test suite** before every GitHub push (ZERO FAILURES ALLOWED)
+- **Follow established patterns** in the codebase consistently
+
+### **Quality Assurance Standards:**
+- **Code Quality**: Zero technical debt introduction, comprehensive error handling
+- **Security**: No security vulnerabilities, proper authentication/authorization
+- **Reliability**: High availability maintained, performance standards met
+- **Maintainability**: Clean, readable code with proper documentation
+- **Testability**: All code must be testable with comprehensive test coverage
+
+## 🔄 CONTINUOUS IMPROVEMENT
+
+### **Code Review Standards:**
+- **Security Review**: All security-related changes require security team review
+- **Performance Review**: Performance-critical changes require performance team review
+- **Architecture Review**: Architectural changes require architecture team review
+- **Documentation Review**: All changes require documentation updates
+
+### **Learning and Development:**
+- **Post-Incident Reviews**: Learn from incidents and improve processes
+- **Best Practice Sharing**: Share knowledge and best practices across teams
+- **Training Programs**: Regular training on new technologies and security practices
+- **Mentoring**: Senior developers mentor junior developers on quality standards
+
+### **Metrics and Monitoring:**
+- **Quality Metrics**: Track code quality, test coverage, and defect rates
+- **Performance Metrics**: Monitor response times, throughput, and resource utilization
+- **Security Metrics**: Track security incidents, vulnerabilities, and compliance
+- **Team Metrics**: Monitor team productivity, knowledge sharing, and satisfaction

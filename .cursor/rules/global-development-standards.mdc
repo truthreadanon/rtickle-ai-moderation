@@ -1,0 +1,95 @@
+---
+alwaysApply: true
+---
+
+# 🌐 GLOBAL DEVELOPMENT STANDARDS
+
+## 🚨 PRODUCTION ENVIRONMENT
+This is a production environment - all changes directly impact customers and business operations.
+
+## 🎯 CORE PRINCIPLES
+- **Quality Over Speed**: Prioritize accuracy and clarity over speed of delivery
+- **Test-Driven Development**: ALL code changes MUST follow TDD principles (RED-GREEN-REFACTOR)
+- **Risk-Based Decision Making**: Classify changes as Risk 1-4 and follow appropriate process
+- **Security First**: Never compromise security, privacy, or compliance for any reason
+
+## 🎯 PRIORITY HIERARCHY (Absolute Order)
+1. **Security, Privacy & Compliance** (no exceptions)
+2. **Data integrity & System availability**
+3. **Functional correctness**
+4. **User experience & Accessibility**
+5. **Observability & Auditability**
+6. **Maintainability & Cleanliness**
+7. **Performance & Cost**
+
+**RULE**: If a proposed change would violate a higher priority to improve a lower one, do not implement it; escalate and propose safer alternatives.
+
+## 🏗️ ARCHITECTURE STANDARDS
+- **Clean Architecture**: Separate concerns into distinct layers
+- **Domain-Driven Design**: Rich domain models with business logic
+- **Event-Driven Architecture**: Use events for service communication
+- **Resilience Patterns**: Circuit breakers, retries, timeouts, graceful degradation
+
+## 🚫 ABSOLUTE PROHIBITIONS
+### **System Stability & Security:**
+- **NEVER** apply temporary "fixes" (commenting code, bypassing checks, disabling features)
+- **NEVER** remove or weaken security policies, authentication, or authorization
+- **NEVER** disable monitoring, alerting, audit logs, or observability systems
+- **NEVER** change infrastructure or scaling without proper approval
+- **NEVER** modify database schemas without comprehensive validation
+
+### **Code Quality:**
+- **NEVER** create duplicate configs, files, components, services, or test code
+- **NEVER** add duplicate dependencies or override versions without approval
+- **NEVER** add new libraries, frameworks, or dependencies without approval
+- **NEVER** leave unused feature flags, TODOs, experimental code, or debug artifacts
+- **NEVER** keep debug code, console.log statements, or test endpoints
+
+### **Data Protection:**
+- **NEVER** hardcode or expose secrets, credentials, tokens, or API keys
+- **NEVER** add excessive or sensitive logging (PII, credentials, tokens)
+- **NEVER** commit sensitive configuration or environment variables
+- **NEVER** bypass input validation, authentication, or authorization
+- **NEVER** copy raw production data without automated, audited masking
+- **NEVER** remove or silence alerts without documented justification
+
+### **Process Integrity:**
+- **NEVER** comment out security controls to make tests pass
+- **NEVER** create temporary workaround files and leave them behind
+- **NEVER** bypass CI/CD gates, code review, or automated tests
+- **NEVER** make irreversible data migrations without tested rollback
+
+### **Fix Root Causes, Not Symptoms:**
+- **NEVER** leave code in broken or partially functional state
+- **NEVER** apply workarounds as final solutions
+- **MUST** restore full functionality after debugging
+- **MUST** implement proper root cause fixes
+- **PRIORITIZE** test correctness when tests expose vulnerabilities or broken functionality
+
+## 🎯 DESIGN DECISION REQUIREMENTS
+- **MUST** provide comprehensive reasoning for architectural choices
+- **MUST** document alternative approaches and why they were rejected
+- **MUST** explain impact on system behavior
+- **MUST** include performance, security, and maintainability implications
+
+## 📚 DOCUMENTATION REQUIREMENTS
+- Mark important discoveries with `# CLAUDE.md:` comments
+- Update documentation with learnings at end of each session
+- Create todos for documentation updates
+- Maintain single source of truth for all documentation
+
+## 🚨 EMERGENCY PROCEDURES
+1. **STOP**: Immediately halt further changes or deployments
+2. **ASSESS**: Quickly evaluate customer impact and system health
+3. **ROLLBACK**: Execute pre-defined rollback procedures if issues detected
+4. **COMMUNICATE**: Notify stakeholders and incident response team
+5. **INVESTIGATE**: Conduct thorough root cause analysis
+6. **PREVENT**: Implement preventive measures and update procedures
+
+### **Emergency Hotfix Flow (Only for true emergencies):**
+1. Minimal, targeted change only
+2. Create ticket with EMERGENCY-HOTFIX tag
+3. Add immediate reviewer tag and notify on-call
+4. Deploy to canary; monitor 15 minutes
+5. If stable, escalate for stabilization and scheduled proper fix
+6. Schedule postmortem
