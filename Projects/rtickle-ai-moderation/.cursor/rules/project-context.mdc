@@ -1,0 +1,225 @@
+---
+alwaysApply: true
+---
+
+# 🧠 PROJECT CONTEXT & MEMORIES
+
+## 🎯 **PROJECT OVERVIEW**
+This is a multi-repository workspace with three main projects:
+1. **rtickle/** - Backend microservices (Kotlin/Spring Boot)
+2. **rtickle-web/** - Frontend application (Next.js/React/TypeScript)
+3. **rtickle-ai-moderation/** - AI/ML service (Python/FastAPI)
+
+## 🏗️ **TECHNOLOGY STACK**
+
+### **Frontend (rtickle-web):**
+- **Framework**: Next.js 15 + React 19 + TypeScript (Strict Mode)
+- **Styling**: Tailwind CSS + shadcn/ui
+- **State Management**: Zustand + React Query
+- **Package Manager**: pnpm + Turbo
+- **Testing**: Jest + React Testing Library + Playwright
+- **Build Tools**: ESLint + Prettier + TypeScript
+
+### **Backend (rtickle):**
+- **Language**: Kotlin 2.0.21 + Spring Boot 3.4.2
+- **Architecture**: Clean Architecture + Domain-Driven Design
+- **Security**: Spring Security + JWT + OAuth2
+- **Database**: JPA + Hibernate + Flyway + PostgreSQL 16
+- **Build Tool**: Gradle 8.5
+- **Testing**: JUnit 5 + TestContainers + MockK
+
+### **AI/ML (rtickle-ai-moderation):**
+- **Language**: Python 3.11 + FastAPI + Pydantic
+- **ML Libraries**: scikit-learn + transformers + PyTorch
+- **MLOps**: MLflow + Ray + DVC
+- **Testing**: pytest + pytest-cov
+- **Build**: Poetry + pip
+
+### **Infrastructure:**
+- **Containerization**: Docker Compose + Kubernetes
+- **Databases**: PostgreSQL 16 + MongoDB 7 + Redis 7
+- **Messaging**: Kafka + OpenSearch 2.17
+- **Storage**: MinIO + AWS S3
+- **Monitoring**: Prometheus + Grafana + Jaeger
+
+## 🔄 **CROSS-PROJECT CONSISTENCY**
+
+### **Shared Standards:**
+- Each repository has its own `.cursorrules` file with detailed, project-specific rules
+- Global Cursor settings contain universal principles that apply across all projects
+- Maintain consistency in security standards, testing approaches, and quality gates
+- Follow same risk-based decision making across all repositories
+
+### **Communication Patterns:**
+- **Frontend ↔ Backend**: REST API calls through API Gateway
+- **Backend ↔ AI/ML**: HTTP API calls for content moderation
+- **Inter-Service**: Kafka events for async communication
+- **Authentication**: JWT tokens validated across all services
+
+### **Port Management:**
+- **API Gateway**: 8080
+- **Auth Service**: 8081
+- **Users Service**: 8082
+- **Communities Service**: 8083
+- **Posts Service**: 8084
+- **AI Moderation Service**: 8085
+- **DMS Service**: 8086
+- **Comments Service**: 8087
+- **Search Service**: 8088
+- **Notifications Service**: 8089
+- **Media Service**: 8090
+- **Realtime Gateway**: 8091
+- **Frontend**: 3000 (dev), 80 (prod)
+- **AI/ML Service**: 8000
+
+## 🏗️ **ARCHITECTURAL PRINCIPLES**
+
+### **Clean Architecture:**
+- **Presentation Layer**: Controllers, DTOs, Validation
+- **Application Layer**: Use Cases, Services, Handlers
+- **Domain Layer**: Entities, Value Objects, Business Rules
+- **Infrastructure Layer**: Repositories, External APIs, Database
+
+### **Domain-Driven Design (DDD):**
+- Rich domain models with business logic
+- Value objects with validation
+- Domain events for communication
+- Bounded contexts per service
+
+### **Event-Driven Architecture:**
+- Event sourcing & CQRS patterns
+- Kafka for event streaming
+- Eventual consistency where appropriate
+
+### **Resilience Patterns:**
+- Circuit breakers for external service calls
+- Retry mechanisms with exponential backoff
+- Timeouts and rate limiting
+- Graceful degradation with fallbacks
+
+## 📚 **DOCUMENTATION STANDARDS**
+
+### **API Documentation:**
+- **OpenAPI/Swagger**: Comprehensive API documentation
+- **Code Examples**: Working code examples for all endpoints
+- **Error Handling**: Detailed error response documentation
+- **Authentication**: Clear authentication and authorization documentation
+
+### **Architecture Documentation:**
+- **System Overview**: High-level system architecture diagrams
+- **Service Dependencies**: Clear service dependency documentation
+- **Data Flow**: Data flow diagrams and processing pipelines
+- **Deployment Guide**: Step-by-step deployment instructions
+
+### **Development Documentation:**
+- **Setup Instructions**: Local development environment setup
+- **Coding Standards**: Project-specific coding standards and conventions
+- **Testing Guidelines**: Testing strategies and best practices
+- **Troubleshooting**: Common issues and resolution procedures
+
+## 🔧 **DEVELOPMENT WORKFLOW**
+
+### **Before Writing Code:**
+- Read all relevant documentation and understand requirements
+- Ask clarifying questions and get answers
+- Define test strategy with coverage targets
+- Check existing codebase for similar patterns
+- Verify no duplicate files will be created
+- Confirm approach follows coding standards and architecture
+- Document implementation plan
+
+### **Before Commit:**
+- All tests pass with zero failures
+- Test coverage meets requirements
+- Code compiles without errors
+- Linting passes with zero warnings
+- TypeScript strict mode compliance
+- No console.log or debug statements
+- Security review completed (for Risk 2+ changes)
+- Performance impact assessed
+
+### **Before Merge:**
+- Code review completed
+- All CI/CD checks pass
+- Test coverage validated
+- Documentation updated
+- Integration tests pass
+- E2E tests pass for affected features
+- Overall system coverage ≥85%
+- No temporary fixes remain unresolved
+- Rollback plan documented and tested
+
+## 📊 **MONITORING & OBSERVABILITY**
+
+### **Metrics Collection:**
+- **Application Metrics**: Custom business metrics per service
+- **Infrastructure Metrics**: System resource utilization
+- **Performance Metrics**: Response times, throughput, error rates
+- **Security Metrics**: Authentication failures, authorization violations
+
+### **Logging Standards:**
+- **Structured Logging**: JSON format with consistent fields
+- **Log Levels**: Appropriate log levels (DEBUG, INFO, WARN, ERROR)
+- **PII Redaction**: Automatic redaction of sensitive information
+- **Correlation IDs**: Request tracing across service boundaries
+
+### **Distributed Tracing:**
+- **Jaeger Integration**: End-to-end request tracing
+- **Span Context**: Proper span context propagation
+- **Service Dependencies**: Clear service dependency mapping
+- **Performance Analysis**: Detailed performance bottleneck identification
+
+## 🚀 **DEPLOYMENT STRATEGY**
+
+### **Deployment Patterns:**
+- **Blue-Green Deployments**: Zero-downtime deployments
+- **Canary Releases**: Gradual rollout with monitoring
+- **Rolling Updates**: Kubernetes rolling update strategy
+- **Feature Flags**: Feature toggles for safe deployments
+
+### **Environment Management:**
+- **Development**: Local development with Docker Compose
+- **Staging**: Production-like environment for testing
+- **Production**: High-availability production environment
+- **Configuration**: Environment-specific configuration management
+
+### **CI/CD Pipeline:**
+- **Automated Testing**: Comprehensive test suite execution
+- **Security Scanning**: Automated security vulnerability scanning
+- **Quality Gates**: Coverage and quality threshold enforcement
+- **Deployment Automation**: Automated deployment with rollback capability
+
+## 📋 **QUALITY GATES**
+
+### **Performance Requirements:**
+- **Response Time**: < 200ms for API endpoints
+- **Database Queries**: Optimized with proper indexing
+- **Caching Strategy**: For frequently accessed data
+- **Connection Pooling**: For database connections
+- **Async Processing**: For I/O intensive operations
+- **Memory Management**: With proper garbage collection
+- **Resource Monitoring**: With alerts for threshold breaches
+
+### **Scalability Requirements:**
+- **Horizontal Scaling**: Services must support horizontal scaling
+- **Load Balancing**: Proper load balancing configuration
+- **Auto-scaling**: Automatic scaling based on metrics
+- **Circuit Breakers**: Implement circuit breakers for external dependencies
+- **Rate Limiting**: Protect against abuse and ensure fair usage
+
+## 🎯 **FINAL RULES SUMMARY**
+
+1. **Default to conservative** - preserve security & data integrity when unsure
+2. **Make minimal change** - solve the problem with reversible feature flags
+3. **Automate everything** - tests, masking, observability, rollback
+4. **Document everything** - produce decision record for audit
+5. **Follow Risk-Based flow** - classify changes and follow appropriate process
+6. **Test comprehensively** - meet coverage requirements (90/75/60/85)
+7. **Run all tests** - before commit and GitHub push
+8. **Fix root causes** - no temporary workarounds as final solutions
+9. **Reuse existing patterns** - never create duplicates without justification
+10. **Debug systematically** - achieve 95% confidence before implementing fixes
+11. **Act as staff engineer** - perform proper analysis before implementation
+12. **Production first** - customer impact minimization is paramount
+13. **NO TEMPORARY FIXES** - absolutely forbidden, fix root causes only
+14. **NO UNAUTHORIZED CHANGES** - all config/gradle/library/infra changes require explicit approval

@@ -1,0 +1,248 @@
+---
+alwaysApply: true
+---
+
+# 🧪 COMPREHENSIVE TDD WORKFLOW
+
+## 🎯 MANDATORY TDD WORKFLOW
+1. **DISCOVER**: Find associated test files before touching any code
+2. **BASELINE**: Run tests to establish green baseline (MUST pass)
+3. **RED**: Write failing test that reproduces issue/demonstrates requirement
+4. **GREEN**: Write minimal code to make test pass
+5. **REFACTOR**: Improve code while keeping tests green
+6. **VALIDATE**: Re-run all tests, check dependencies
+
+## 📊 TEST COVERAGE REQUIREMENTS
+- **Unit Tests**: 90% minimum
+- **Integration Tests**: 75% minimum
+- **End-to-End Tests**: 60% minimum
+- **Overall System**: 85% minimum
+
+## 🚫 TDD ENFORCEMENT RULES (MANDATORY)
+- **NEVER** skip writing tests for new functionality
+- **NEVER** skip updating existing tests when changing interfaces
+- **NEVER** commit code with failing tests
+- **NEVER** disable tests to make builds pass
+- **NEVER** use temporary fixes that bypass test validation
+- **NEVER** proceed with implementation without first writing failing tests
+- **NEVER** skip the RED phase of TDD (writing failing tests first)
+- **NEVER** consider a feature complete without comprehensive test coverage
+
+- **ALWAYS** write tests before implementation code (RED phase first)
+- **ALWAYS** run tests before considering implementation complete
+- **ALWAYS** fix test failures before proceeding with new features
+- **ALWAYS** ensure all tests pass before committing code
+- **ALWAYS** follow the RED-GREEN-REFACTOR cycle
+- **ALWAYS** achieve minimum test coverage requirements
+- **ALWAYS** validate that tests actually test the intended functionality
+
+## 🏗️ MANDATORY BUILD COMMANDS WITH COVERAGE VALIDATION
+
+### **Backend Services (Kotlin/Spring Boot) - MANDATORY EXECUTION ORDER:**
+```bash
+# 1. MANDATORY: Run all tests with coverage validation
+./gradlew test jacocoTestReport
+
+# 2. MANDATORY: Validate coverage threshold (build MUST fail if below threshold)
+./gradlew jacocoTestCoverageVerification
+
+# 3. MANDATORY: Build only after coverage achieved
+./gradlew build
+
+# 4. MANDATORY: Run specific service tests with coverage
+./gradlew :service-name:test :service-name:jacocoTestReport
+
+# 5. MANDATORY: Validate specific service coverage
+./gradlew :service-name:jacocoTestCoverageVerification
+```
+
+### **Frontend Applications (Next.js/React) - MANDATORY EXECUTION ORDER:**
+```bash
+# 1. MANDATORY: Run all tests with coverage validation
+npm test -- --coverage --watchAll=false
+
+# 2. MANDATORY: Validate coverage threshold (MUST fail if below threshold)
+npm run test:coverage:validate
+
+# 3. MANDATORY: Build only after coverage achieved
+npm run build
+
+# 4. MANDATORY: Lint validation (must pass with zero warnings)
+npm run lint
+
+# 5. MANDATORY: Type checking validation
+npm run type-check
+```
+
+### **AI/ML Services (Python/FastAPI) - MANDATORY EXECUTION ORDER:**
+```bash
+# 1. MANDATORY: Run all tests with coverage validation
+python -m pytest --cov=src/rtickle_ai_moderation --cov-report=html --cov-report=xml
+
+# 2. MANDATORY: Validate coverage threshold (MUST fail if below threshold)
+python -m pytest --cov=src/rtickle_ai_moderation --cov-fail-under=90
+
+# 3. MANDATORY: Build only after coverage achieved
+python -m build
+
+# 4. MANDATORY: Lint validation
+flake8 src/ tests/
+
+# 5. MANDATORY: Type checking validation
+mypy src/
+```
+
+### **Pre-Commit Validation (MANDATORY - ZERO TOLERANCE):**
+```bash
+# MANDATORY: Complete validation pipeline before ANY commit
+./scripts/pre-commit-validation.sh
+
+# OR manual validation steps:
+1. ./gradlew test jacocoTestReport jacocoTestCoverageVerification
+2. npm test -- --coverage --watchAll=false
+3. npm run test:coverage:validate
+4. python -m pytest --cov=src/rtickle_ai_moderation --cov-fail-under=90
+5. ./gradlew build
+6. npm run build
+7. python -m build
+8. npm run lint
+9. npm run type-check
+10. flake8 src/ tests/
+11. mypy src/
+```
+
+### **Pre-Push Validation (MANDATORY - ZERO FAILURES ALLOWED):**
+```bash
+# MANDATORY: Final validation before GitHub push
+./scripts/pre-push-validation.sh
+
+# Includes:
+# - All unit tests (100% pass rate required)
+# - Coverage validation (90/75/60/85 thresholds)
+# - Integration tests
+# - Linting (zero warnings)
+# - Type checking (zero errors)
+# - Build success verification
+```
+
+## 📊 COVERAGE VALIDATION CONFIGURATION (MANDATORY)
+
+### **Backend (Gradle/Kotlin):**
+```groovy
+// build.gradle.kts - MANDATORY coverage thresholds
+jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            element = "BUNDLE"
+            limit {
+                counter = "LINE"
+                value = "COVEREDRATIO"
+                minimum = "0.90".toBigDecimal()  // 90% line coverage
+            }
+        }
+        rule {
+            element = "BUNDLE"
+            limit {
+                counter = "BRANCH"
+                value = "COVEREDRATIO"
+                minimum = "0.90".toBigDecimal()  // 90% branch coverage
+            }
+        }
+    }
+}
+```
+
+### **Frontend (Jest/TypeScript):**
+```json
+// package.json - MANDATORY coverage thresholds
+{
+  "jest": {
+    "coverageThreshold": {
+      "global": {
+        "branches": 90,
+        "functions": 90,
+        "lines": 90,
+        "statements": 90
+      }
+    }
+  }
+}
+```
+
+### **AI/ML (Pytest/Python):**
+```toml
+# pyproject.toml - MANDATORY coverage thresholds
+[tool.coverage.run]
+source = ["src/rtickle_ai_moderation"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+```
+
+## 🧪 COMPREHENSIVE TESTING STRATEGY
+
+### **Test Coverage for All Fixes:**
+When fixing any issue, create tests that cover:
+
+1. **Root Cause Reproduction**: Test reproducing the exact issue
+2. **Fix Validation**: Test verifying fix resolves issue correctly
+3. **Edge Case Coverage**: Test boundary conditions and error scenarios
+4. **Regression Prevention**: Test preventing same issue from recurring
+5. **Integration Validation**: Test fix works in complete system context
+6. **Security Validation**: Test authentication, authorization, security configs (when applicable)
+7. **Error Handling**: Test graceful error handling and fallback scenarios
+
+### **Test Discovery Patterns:**
+
+**Backend test file patterns:**
+```kotlin
+// Service tests
+PostService.kt → PostServiceTest.kt
+PostService.kt → PostServiceIntegrationTest.kt
+
+// Controller tests
+PostController.kt → PostControllerTest.kt
+
+// Repository tests
+PostRepository.kt → PostRepositoryTest.kt
+
+// Domain tests
+Post.kt → PostTest.kt
+```
+
+**Frontend test file patterns:**
+```typescript
+// Component tests
+PostCard.tsx → PostCard.test.tsx
+PostCard.tsx → PostCard.integration.test.tsx
+
+// Hook tests
+usePosts.ts → usePosts.test.ts
+
+// API tests
+postsApi.ts → postsApi.test.ts
+```
+
+**AI/ML test file patterns:**
+```python
+# Service tests
+ab_router.py → test_ab_router.py
+champion_model.py → test_champion_model.py
+
+# Integration tests
+test_ab_router.py → test_ab_router_integration.py
+
+# Training tests
+model_training.py → test_model_training.py
+```
+
+## 🚨 CRITICAL ENFORCEMENT RULES
+- Any violation of TDD principles will result in immediate code rejection
+- All pull requests must demonstrate TDD compliance
+- Test coverage reports must be included in all commits
+- No exceptions to TDD requirements without explicit approval from technical leadership
