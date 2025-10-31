@@ -1,7 +1,6 @@
 ---
-alwaysApply: true
+alwaysApply: false
 ---
-
 # 🏗️ MULTI-REPOSITORY STANDARDS
 
 ## 📁 PROJECT STRUCTURE

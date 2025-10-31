@@ -1,5 +1,6 @@
 ---
-alwaysApply: true
+description: Risk-Based Decision Making Framework. When you have to make decision about implementation what should take precedence/ priority.
+alwaysApply: false
 ---
 # Risk-Based Decision Making Framework
 
